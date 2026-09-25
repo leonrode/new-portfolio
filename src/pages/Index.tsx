@@ -69,6 +69,14 @@ const Index = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const publications = [
+    {
+      title: "Learning and interpreting policies for simultaneous entanglement requests in quantum networks",
+      description: <span><b>Leon Rode</b>, Sumeet Khatri, Supartha Podder</span>,
+      url: "https://arxiv.org/abs/2609.30157"
+    }
+  ];
+
   const experiences = [
     {
       title: "intern",
@@ -353,23 +361,26 @@ const Index = () => {
               leon rode '28
             </h2>
             <p className="text-lg text-[--muted-foreground] leading-relaxed max-w-xl mx-auto">
-             cs & physics @ stony brook university honors college
+             student researcher at stony brook university
+            </p>
+            <p className="text-lg text-[--muted-foreground] leading-relaxed max-w-xl mx-auto">
+             cs & physics
             </p>
           </div>
           
           <div className="flex justify-center gap-4 mb-8">
             <Button size="sm" className="bg-[--foreground] text-[--background] hover:bg-[--muted-foreground]">
-              <a className="flex items-center" href="#projects" >
+              <a className="flex items-center" href="#research" >
                 <FolderGit2 className="mr-2 h-4 w-4" />
-                projects
+                research
               </a>
             </Button>
-            <Button variant="outline" size="sm">
+            {/* <Button variant="outline" size="sm">
               <a className="flex items-center" href="https://github.com/leonrode" target="_blank" rel="noopener noreferrer">
                 <Github className="mr-2 h-4 w-4" />
                 github  
               </a>
-            </Button>
+            </Button> */}
             <Button variant="outline" size="sm">
               <a className="flex items-center" href="https://www.linkedin.com/in/leon-rode/" target="_blank" rel="noopener noreferrer">
                 <Linkedin className="mr-2 h-4 w-4" />
@@ -385,10 +396,34 @@ const Index = () => {
           </p>
         </section>
 
+        <Separator className="my-16" id="research" />
+
+        {/* Publications Section */}
+        <section
+          className={`py-8 fade-in-section ${visibleSections.has('publications') ? 'visible' : ''}`}
+          data-section-id="publications"
+        >
+          <h3 className="text-2xl font-medium text-[--primary] mb-8">🔎 research</h3>
+          <div className="space-y-8">
+            {publications.map((publication) => (
+              <div className="border-l-2 border-[--border] pl-6" key={publication.title}>
+                <h4 className="text-lg font-medium text-[--foreground] mb-2">{publication.title}</h4>
+                <p className="text-[--muted-foreground] text-sm mb-4">{publication.description}</p>
+                <Button variant="outline" size="sm" asChild>
+                  <a href={publication.url} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="h-4 w-4" />
+                    arXiv
+                  </a>
+                </Button>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <Separator className="my-16" />
 
         {/* Currently working on */}
-        <section 
+        {/*<section 
           className={`py-8 fade-in-section ${visibleSections.has('wip') ? 'visible' : ''}`} 
           data-section-id="wip"
         >
@@ -445,7 +480,7 @@ const Index = () => {
           </div>
         </section>
 
-        <Separator className="my-16" />
+        <Separator className="my-16" />*/}
 
         {/* GitHub Activity Section */}
         <section 
