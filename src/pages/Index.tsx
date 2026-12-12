@@ -1,16 +1,29 @@
 import { useState, useEffect } from "react";
-import { ArrowUp, Github, Linkedin, FolderGit2, ExternalLink, Code2, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUp, ArrowRight, Github, Linkedin, FolderGit2, ExternalLink, Code2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContentWithoutClose, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import GitHubActivity from "@/components/GitHubActivity";
+import { formatNoteDate, useNotes } from "@/lib/notes";
 
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
   const [latestCommits, setLatestCommits] = useState<any[]>([]);
+  const location = useLocation();
+  const notes = useNotes();
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -418,6 +431,67 @@ const Index = () => {
               </div>
             ))}
           </div>
+        </section>
+
+        <Separator className="my-16 scroll-mt-24" id="notes" />
+
+        {/* Notes Section */}
+        <section
+          className={`py-8 fade-in-section ${visibleSections.has('notes') ? 'visible' : ''}`}
+          data-section-id="notes"
+        >
+          <div className="flex items-baseline justify-between mb-6">
+            <h3 className="text-2xl font-medium text-[--primary]">📝 notes</h3>
+            <span className="text-xs text-[--muted-foreground]">
+              scroll to browse • click to read
+            </span>
+          </div>
+          {notes.length === 0 ? (
+            <p className="text-sm text-[--muted-foreground]">no notes published yet.</p>
+          ) : (
+            <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
+              {notes.map((note) => (
+                <Link
+                  key={note.slug}
+                  to={`/notes/${note.slug}`}
+                  className="min-w-[280px] sm:min-w-[320px] max-w-[340px] shrink-0 snap-start group"
+                >
+                  <Card className="h-full border border-[--border] hover:border-[--muted-foreground] transition-colors">
+                    <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+                      <div>
+                        <div className="flex items-center gap-2 text-xs text-[--muted-foreground] mb-2">
+                          {note.date && <span>{formatNoteDate(note.date)}</span>}
+                          {note.date && <span>•</span>}
+                          <span>{note.readingTime}</span>
+                        </div>
+                        <h4 className="text-base font-medium text-[--foreground] group-hover:text-[--primary] mb-2 line-clamp-2">
+                          {note.title}
+                        </h4>
+                        <p className="text-sm text-[--muted-foreground] line-clamp-3 leading-relaxed">
+                          {note.summary}
+                        </p>
+                      </div>
+                      <div className="space-y-3">
+                        {note.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {note.tags.map((tag) => (
+                              <Badge key={tag} variant="secondary" className="text-xs">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex items-center gap-1 text-xs text-[--muted-foreground] group-hover:text-[--foreground] transition-colors">
+                          <span>read note</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
 
         <Separator className="my-16" />

@@ -60,3 +60,14 @@
     transform: translateY(0);
   }
 }
+
+.typlet-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  /* font-size: 1.3em; */
+}
+
+.f {
+  font-size: 1.3em;
+}

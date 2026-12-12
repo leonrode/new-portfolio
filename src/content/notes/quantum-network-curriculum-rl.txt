@@ -1,0 +1,108 @@
+---
+title: "notes on curriculum RL for noisy quantum networks"
+date: "2026-12-03"
+summary: "sample post showing markdown, code blocks, and Typst math rendering via Typlet from src/content/notes/*.md"
+tags: ["quantum networking", "reinforcement learning", "research notes"]
+---
+
+Assume quantum repeater setup in which we have node with one memory $A$ physically linked to a repeater with memories $R_1$ and $R_2$, with $R_2$ then linked to another node with memory $B$. The physical links are modeled as Pauli channels $cal(N)_(A R_1)$ and $cal(N)_(R_2 B)$. If a Bell pair is held in memories $A$ and $R_1$, then its fidelity decreases over time, modeled as repeated applications of $cal(N)_(A R_1)$.
+
+We consider the fidelity as a function of time of a Werner state produced between two nodes in quantum network.
+
+A Werner state is a weighting between a clean, maximally-entangled Bell state and random noise. Its density matrix takes the form
+
+$$
+rho(w) = w ket(Phi^+) bra(Phi^+) + (1 - w) id4 / 4
+$$
+
+Here, $id4 / 4$ is defined as maximally mixed state on two qubits:
+
+$$
+id4 / 4 &= 1 / 4 ((ket(0) bra(0) + ket(1) bra(1)) times.o (ket(0) bra(0) + ket(1) bra(1))) \
+&= 1 / 4 (ket(0) bra(0) times.o ket(0) bra(0) + ket(0) bra(0) times.o ket(1) bra(1) + ket(1) bra(1) times.o ket(0) bra(0) + ket(1) bra(1) times.o ket(1) bra(1)) \
+&= 1 / 4 (ket(00) bra(00) + ket(01) bra(01) + ket(10) bra(10) + ket(11) bra(11)) \
+&= 1 / 4 mat(
+  1, 0, 0, 0;
+  0, 1, 0, 0;
+  0, 0, 1, 0;
+  0, 0, 0, 1;
+)
+$$
+
+After a Werner state is generated between two links, its fidelity (w.r.t $ket(Phi^+) bra(Phi^+)$) deteriorates. If the generation is perfect, then the state immediately has fidelity 1, meaning that the Werner parameter satisfies $w = 1$. Over time, $w$ degrades to 0, at which point the state is indistinguishable from noise. We are interested in understanding the fidelity as a function of time, $f(t)$.
+
+First, we determine the fidelity of the Werner state as a function of $w$. The fidelity of a state $rho$ with respect to $ket(Phi^+) bra(Phi^+)$ is given by $bra(Phi^+) rho ket(Phi^+)$. Thus for our Werner state specifically, we have
+
+$$
+f(w) &= bra(Phi^+) rho(w) ket(Phi^+) \
+&= bra(Phi^+) (w ket(Phi^+) bra(Phi^+) + (1 - w) id4 / 4) ket(Phi^+) \
+&= w + (1 - w) / 4 bra(Phi^+) id4 ket(Phi^+)
+$$
+
+The expression $bra(Phi^+) id4 ket(Phi^+)$ simplifies as
+
+$$
+bra(Phi^+) id4 ket(Phi^+) &= 1 / 2 (bra(00) + bra(11))(ket(00) bra(00) + ket(01) bra(01) + ket(10) bra(10) + ket(11) bra(11))(ket(00) + ket(11)) \
+&= 1 / 2 (bra(00) + bra(11))(ket(00) + ket(11)) \
+&= 1 / 2 (1 + 1) \
+&= 1
+$$
+
+Thus the fidelity becomes
+
+$$
+f(w) &= w + (1 - w) / 4 \
+&= (1 + 3w) / 4
+$$
+
+Thus for $w = 0$, the fidelity is $1/4$, the expected fidelity between the maximally-mixed, information-less state $id4 / 4$ and a pure entangled state $ket(Phi^+)$. Note that it isn't zero because the maximally-mixed state can return $ket(Phi^+)$ as an output with probability $1/4$.
+
+In networking models [REFERENCE], the Werner parameter $w$ decays with time $t$ as
+
+$$
+w(t) = w_0 dot e^(-t / t_"coh")
+$$
+
+where $t_"coh"$ is the coherence time between the two quantum memories, and defines the time constant for the decay.
+
+The fidelity as a function of time is then
+
+$$
+f(t) = (1 + 3 w_0 e^(-t / t_"coh")) / 4
+$$
+
+## Repeater
+
+Now consider a setup in which we have three nodes $A, R, B$ forming a chain. Alice and Bob own $A, B$, respectively and node $R$ is a repeater. In this setup, $A$ and $B$ cannot directly generate a Werner state among themselves. They can only generate a Werner state with $R$. $R$ can then locally perform entanglement swapping, resulting in a "virtual" Werner state between $A$ and $B$.
+
+There are a few requirements for the virtual link to generate. First, the virtual link can only be generated if both $A R$ and $R B$ links are present. Second,
+
+
+We are interested in the expected age of a virtual link upon generation. The generation policy $pi$ is greedy, that is, given an active link of age $a$ and newly activated link of age 0, the policy consumes them to produce a VL of age $a + 0 = a$. Under $pi$, what is the expected age of a virtual link? 
+
+We first determine the probability that a generated VL as age $a$ when it's generated. In a given time step, the probability that exactly one link $A$ or $B$ activates is $2p(1-p)$. The probability that neither activates is $(1-p)^2$. Hence the probability that $A$ xor $B$ activates is
+
+$$
+P(A "xor" B "activates" | "at least one activates") = (2p(1-p)) / (1 - (1-p)^2)
+$$
+
+A VL with age $a$ is generated when the second link activates exactly $a$ steps after the first. The (unnormalized) probability of this happening is
+
+$$
+(2p(1-p)(1-p)^(a-1)p) = (2p^2 (1-p)^a)
+$$
+
+We normalize by all ages that a VL could take, specifically all $a in [0, m-1]$, giving
+
+$$
+P("VL has age" a | "VL is generated") = (2p^2(1-p)^a) / (p^2 + sum_(k=1)^(m-1) 2p^2 (1-p)^k)
+$$
+
+Let $A$ be a random variable denoting the age of a generated VL. Then
+$$
+bb(E)[A | "VL is generated"] = sum_(a=0)^(m-1) a Pr(A = a | "VL is generated")
+$$
+
+We implement $pi$ in our simulator and plot the age of all VLs generated over the course of a $T$-step episode. For reference, we show the expected value $bb(E)[A]$ and plot the difference between the simulated and the true expected value.
+
+![a](/notes/quantum-network-curriculum-rl/expvl.png)

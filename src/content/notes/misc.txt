@@ -1,0 +1,128 @@
+
+## Probabilities
+
+Given a link activation probability $p$ with decoherence time $m$, what is the probability that $i$ links are activated within a $T$ time steps? We model link activations as a binomial distribution since we are dealing with repeated trials (activations) with binary outcomes (probability $p$ and $1 - p$). However, when a link activates, $(m-1)$ subsequent attempts are skipped.
+
+Let $X$ be a random variable denoting the number of link activations within $T$ time steps. Then we seek $P(X = i)$ for $i in [0, ceil(T/m)]$. Then
+
+$$
+P(X = i) = ("# possible timings for link activation") times ("probability of "i" links activating")
+$$
+
+An initial attempt suggests that the number of possible activation timings for $i$ links is $binom(T, i)$, however, since no activation attempt may occur for $m - 1$ time steps after activation, there are $(i - 1)(m - 1)$ fewer time steps to choose from. Thus
+
+$$
+P(X = i) = binom(T - (i - 1)(m - 1), i) times ("probability of " i " links activating")
+$$
+
+The probability of $i$ links activating is not $p^i (1 - p)^(T - i)$, since attempts are halted for $m - 1$ time steps after each of the $i$ activations (for these time steps, $p = 0$). Instead, the probability would be $p^i (1 - p)^(T - i - (i - 1)(m - 1))$. One final issue is that if one of the links activates at $T - m + 1$, then the number of halted attempts is fewer than $m - 1$, and the exponent of $(1 - p)$ changes. The change only happens if a link happens to activate at or after the $(T - m + 1)$'th time step. Thus we must consider each possible time of the last link activation, call it $t$, independently. $t$ begins at the earliest possible time $(i - 1)m$, capturing the event in which links activate eagerly (at $m$ time step intervals, with no delay), and ends at $T - 1$, the last possible link activation time. Then the number of timings to select for $i - 1$ links in $t - (m-1)$ time steps is given in the binomial coefficient. $i$ successful trials occur, giving the $p^i$ factor. Then for each of the $i - 1$ links, there were $(m - 1)$ forced failures. Then, additional forced failures are deducted based on the interval between $t$ and $T - 1$. If $t$ sits exactly $m$ units from $T$, then $m - 1$ forced failures occurred. As $t$ increases, $T - t - 1$ forced failures occur. The $min$ term captures these two cases. With everything, we have
+
+$$
+P(X = i) = sum_(t = (i - 1)m)^(T - 1) binom(t - (i - 1)(m - 1), i - 1) times p^i (1 - p)^(T - i - (i - 1)(m - 1) - min(m - 1, T - t - 1))
+$$
+
+for $1 ≤ i <= ceil(T / m)$ with $P(X=0) = (1-p)^T$. The expected value for the number of links that are activated within a $T$ step time period is then
+
+$$
+bb(E)[X] = sum_(i = 1)^ceil(T / m) sum_(t = (i - 1)m)^(T - 1) i times binom(t - (i - 1)(m - 1), i - 1) times p^i (1 - p)^(T - i - (i - 1)(m - 1) - min(m - 1, T - t - 1))
+$$
+
+Credit to GPT 6.2 Astra for identifying a nice recurrence relation for $bb(E)[X]$ when parameterized by $T$, useful for calculating the exact expectation value efficiently:
+
+$$
+bb(E)[X]_T = p(1 + bb(E)[X]_(T - m)) + (1 - p) bb(E)[X]_(T - 1) 
+$$
+
+We derive an approximation for the expected value of $X$ for large $T$. Let $Y$ be the random variable denoting the number of activation attempts until successful activation, i.e. $Y ~ "Geom"(p)$. Then $bb(E)[Y] = 1/p$. The amount of time between successes is therefore $Y$ plus the additional loss of subsequent activation attempts:
+
+$$
+Delta t = (m-1) + Y
+$$
+
+Then
+$$
+bb(E)[Delta t] = bb(E)[(m-1)] + bb(E)[Y] = (m-1) + 1/p
+$$
+
+For large $T$, the number of successful activation attempts is approximately $T$ divided by the amount of time separating each successful activation:
+
+$$
+bb(E)[X] approx T/(bb(E)[Delta t]) = T / ((m-1) + 1/p) = (p T) / (p(m-1) + 1)
+$$
+
+The difference between the exact and approximate expectation values are shown for $m=10, p=0.3$:
+
+![Difference between Exact and Approximate Expected Values, m=10, p=0.3](/notes/quantum-network-curriculum-rl/diff.png)
+
+This analysis was great for one link, but we're interested in understanding the potential for virtual link generation, between, say, two adjacent links. At time $t$, a virtual link is generable if two adjacent links are also active at time $t$. We first obtain the probability that a link is active at some time $t = [0, T-1]$. Let $q_k$ be the probability that a link is activated at time $k$, and let $I_k$ be one if a link is activated at tine $k$. Then 
+
+$$
+X &= sum_(k=0)^(T-1) I_k \
+bb(E)[X] &= sum_(k=0)^(T-1) bb(E)[I_k]
+$$
+
+but $bb(E)[I_k] = 1 times q_k = q_k$ giving
+
+$$
+bb(E)[X] &= sum_(k=0)^(T-1) q_k
+$$
+
+For large $k$, the probability of activating at time $k$ is just some constant probability $q$, giving
+
+$$
+bb(E)[X] &approx T q
+$$
+
+Combining this with our earlier approximation gives
+$$
+bb(E)[X] &approx T q\
+(p T) / (p(m-1) + 1) &= T q \
+p / (p(m-1) + 1) &= q
+$$
+
+Thus the probability that a link is in an active state at time $k$ is the probability that a link was activated in the $m-1$ prior steps multiplied by the activation probability at $k$, that is,
+
+$$
+P("active at "k) &= sum_(j=k-(m-1))^(k) q_j \ \
+&approx sum_(j=k-(m-1))^(k) q \
+
+&= (m p) / (p(m-1) + 1)
+$$
+
+Now, for two independent links $A R$, $R B$, (of identical $m$, $p$), their joint probability of being active is
+
+$$
+P(A R "and" R B "active") approx ((m p) / (p(m-1) + 1))^2 = (m^2 p^2) / (p(m-1) + 1)^2
+$$
+
+and the number of time steps over time $T$ that both links are active together is then
+
+$$
+approx (T m^2 p^2) / (p(m-1) + 1)^2
+$$
+
+which for $T=200, m=10, p=0.3$ is approximately 131.48 time steps out of the 200 time steps. This is the number of time steps that $A R$ and $R B$ may be consumed to form $A B$.
+
+![Expected Overlapping Time vs m and p, T = 200](/notes/quantum-network-curriculum-rl/exp.png)
+
+The probability of an opportunity for VL generation at time $t$ is the sum of the probability that $A R$ is active, $R B$ activates and that $R B$ is active and $A R$ activates, minus the probability of both activating:
+
+$$
+P("VL generation at "t) &= P(A R "active", R B "activates at" t) \ &+ P(R B "active", A R "activates at " t) \ &- P(A R, R B "activate at "t) \
+ &approx 2m q^2 - q^2 \
+ &= (2m-1)q^2 \
+ &= ((2m-1)p^2) / (p(m-1)+1)^2
+$$
+
+Taking the expectation over $T$ time steps gives
+$$
+bb(E)["VL generation"] &= (T(2m-1)p^2) / (p(m-1)+1)^2
+$$
+
+Plotting this as a function of $m$ and $p$ gives
+
+![Expected Number of VL Opportunities vs m and p, T = 200](/notes/quantum-network-curriculum-rl/vlopps.png)
+
+Naturally as $m$ increases, 
+
+...
