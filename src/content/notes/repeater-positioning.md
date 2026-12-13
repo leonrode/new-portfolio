@@ -119,7 +119,7 @@ $$
 
 i.e. the speedup scales exponentially with $||u-v||$. In other words, a repeater is most useful if it is put between the two nodes of maximum pairwise distance. Note that there may be a different repeater position that better serves more than two nodes, i.e. in a larger network, this local optimization is not necessarily global to the network.
 
-We can also measure how much it costs in terms of time if you put the repeater off-center, by asking what the ratio of expected EP generation time at some other $d$ is compared to $d^* = 1\/2$:
+We can also measure how much it costs in terms of expected EP generation time if you put the repeater off-center, by finding the ratio of the expected time at some other $d$ is compared to $d^* = 1\/2$:
 
 $$
 "penalty factor" = R(d) = (bb(E) [T_(u v)]_"repeater" (d)) / (bb(E) [T_(u v)]_"repeater" (d^*)).
