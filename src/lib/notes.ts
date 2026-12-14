@@ -12,6 +12,7 @@ export interface NoteMeta {
 
 export interface Note extends NoteMeta {
   content: string;
+  preamble: string;
 }
 
 interface ParsedFrontmatter {
@@ -82,6 +83,88 @@ function parseFrontmatter(raw: string): ParsedFrontmatter {
   return { data, content: body.trim() };
 }
 
+function countDelimiterDelta(line: string): number {
+  let delta = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (const ch of line) {
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (ch === "\\" && inString) {
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (ch === "(" || ch === "{" || ch === "[") delta += 1;
+    if (ch === ")" || ch === "}" || ch === "]") delta -= 1;
+  }
+
+  return delta;
+}
+
+/**
+ * Extracts leading Typst `#let` / `#set` rules at the top of a note so they
+ * are injected into Typlet's `preamble` instead of rendered as Markdown headings.
+ */
+function extractNotePreamble(body: string): { preamble: string; content: string } {
+  const lines = body.split("\n");
+  const preambleLines: string[] = [];
+  let index = 0;
+  let openDepth = 0;
+
+  while (index < lines.length) {
+    const line = lines[index];
+    const trimmed = line.trim();
+
+    if (openDepth > 0) {
+      preambleLines.push(line);
+      openDepth = Math.max(0, openDepth + countDelimiterDelta(line));
+      index += 1;
+      continue;
+    }
+
+    if (trimmed === "") {
+      if (preambleLines.length > 0) {
+        preambleLines.push(line);
+      }
+      index += 1;
+      continue;
+    }
+
+    if (/^#(let|set)\b/.test(trimmed)) {
+      preambleLines.push(line);
+      openDepth = Math.max(0, openDepth + countDelimiterDelta(line));
+      index += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("//") && preambleLines.length > 0) {
+      preambleLines.push(line);
+      index += 1;
+      continue;
+    }
+
+    break;
+  }
+
+  // If no `#let` / `#set` rules were found, return body untouched.
+  if (!preambleLines.some((line) => /^#(let|set)\b/.test(line.trim()))) {
+    return { preamble: "", content: body.trim() };
+  }
+
+  return {
+    preamble: preambleLines.join("\n").trim(),
+    content: lines.slice(index).join("\n").trim(),
+  };
+}
+
 function estimateReadingTime(markdown: string): string {
   const words = markdown.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / 200));
@@ -97,7 +180,8 @@ const rawNoteModules = import.meta.glob("../content/notes/*.md", {
 const parsedNotes: Note[] = Object.entries(rawNoteModules)
   .map(([filePath, raw]) => {
     const fileSlug = filePath.split("/").pop()?.replace(/\.md$/, "") ?? "note";
-    const { data, content } = parseFrontmatter(raw);
+    const { data, content: rawBody } = parseFrontmatter(raw);
+    const { preamble, content } = extractNotePreamble(rawBody);
 
     const slug = typeof data.slug === "string" && data.slug ? data.slug : fileSlug;
     const title = typeof data.title === "string" && data.title ? data.title : fileSlug;
@@ -114,6 +198,7 @@ const parsedNotes: Note[] = Object.entries(rawNoteModules)
       tags,
       draft,
       readingTime: estimateReadingTime(content),
+      preamble,
       content,
     };
   })

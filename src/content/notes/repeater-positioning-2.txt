@@ -1,0 +1,47 @@
+where all norms are some constant value $N$. Under this assumption, we can find what $T(r)$ is:
+
+$$
+T(r)_N &= 6 e^(gamma N) + 3/(e^(-2 gamma N) - e^(-gamma N) - e^(-gamma N))\
+&= 6 e^(gamma N) + (3 e^(2 gamma N)) / (1 - 2 e^(gamma N)) \
+&= (6e^(gamma N) - 9 e^(2 gamma N)) / (1 - 2 e^(gamma N))\ 
+&~ 9/2 e^(gamma N)
+$$
+as $gamma -> infinity$. To show this is a minimum, we'll show that any inequality in pairwise norm necessarily leads to a larger $T(r)$. To start let $n_i = ||vec(i) - vec(r)||$. Assume there's some vertex $i$ whose distance from the repeater is larger than the distances for each of the other two vertices $i$ and $j$, i.e. $n_i > n_j$ and $n_i > n_k$. For simplicity, let $n_j = n_k = N$. Note that $T(vec(r))$ is formed of 
+
+$$
+T(vec(r)) &= 2e^(gamma n_(u)) + 2e^(gamma n_(v)) + 2e^(gamma n_(w))  \
+&+ 1/(e^(-gamma n_(u))e^(-gamma n_(v)) - e^(-gamma n_(u)) - e^(-gamma n_(v))) \
+&+ 1/(e^(-gamma n_(u))e^(-gamma n_(w)) - e^(-gamma n_(u)) - e^(-gamma n_(w))) \
+&+ 1/(e^(-gamma n_(v))e^(-gamma n_(w)) - e^(-gamma n_(v)) - e^(-gamma n_(w))),
+$$
+
+i.e. individual $n_i$ terms followed by correction terms for each pair $n_i, n_j$. Choose the correction term corresponding to $n_i > n_j$. Then
+
+$$
+1/(e^(-gamma n_i) e^(-gamma n_j) - e^(-gamma n_i) - e^(gamma n_j)) &= (e^(gamma n_i) e^(gamma n_j)) / (1 - e^(gamma n_j) - e^(gamma n_i)) \
+&= (e^(gamma n_i) e^(gamma n_j)) / (-e^(gamma n_i)(1 + e^(gamma (n_j - n_j)) - e^(-gamma n_i))) \
+&~ -e^(gamma n_j)
+$$
+
+where since $n_j < n_i$, $n_j - n_i < 0$, and the denominator approaches 1 as $gamma -> infinity$. Similarly, the correction term corresponding to $n_i > n_k$ goes as $~-e^(gamma n_k)$. So, under this assumption, two of the individual $n_i$ terms will have its coefficient reduced from 2 to 1, giving (working in $i, j, k$ wlog) 
+
+$$
+T(vec(r)) &= 2e^(gamma n_i) + e^(gamma n_j) + e^(gamma n_k) + 1/(e^(-gamma n_j) e^(-gamma n_k) - e^(-gamma n_j) - e^(gamma n_k)) \
+&= 2e^(gamma n_i) + 2e^(gamma N) + 1/(e^(-2 gamma N)- e^(-gamma N) - e^(gamma N)) \
+&= 2e^(gamma n_i) + 2e^(gamma N) + e^(2 gamma N) / (1  - 2e^(gamma N)) \
+&= 2e^(gamma n_i) + 3/2 e^(gamma N)
+$$
+
+Since $n_i> N$, the first term dominates, and $T(vec(r)) ~ 2e^(gamma n_i)$ for $gamma -> infinity$. Now, comparing the equal-norm case $T(r)_N$ with the unequal-norm case just derived, we see that given
+
+$$
+T(r)_N / T(r) = (2 e^(gamma n_i)) / (9/2 e^(gamma N)) = 4/9 e^(gamma(n_i - N)),
+$$
+
+$$
+lim_(gamma -> infinity) 4/9 e^(gamma(n_i - N)) = infinity
+$$
+
+since $n_i > N$. The unequal-norm case is asymptotically worse than the equal-norm case. 
+
+To summarize, the average expected EP generation time is asymptotically the least when the distance between the repeater to all vertices is the same, i.e., when the repeater sits at the circumcenter of the three vertices.

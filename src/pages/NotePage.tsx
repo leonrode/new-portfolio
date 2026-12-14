@@ -54,7 +54,7 @@ const markdownComponents: Components = {
     </blockquote>
   ),
   pre: ({ children }) => (
-    <pre className="bg-[--card] border border-[--border] rounded-lg p-4 overflow-x-auto mb-5 text-sm">
+    <pre className="bg-[--card] border border-[--border] rounded-lg p-4 overflow-x-auto mb-5 text-sm leading-relaxed text-[--foreground] [&_code]:bg-transparent [&_code]:p-0 [&_code]:rounded-none">
       {children}
     </pre>
   ),
@@ -89,6 +89,9 @@ const NotePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigationType = useNavigationType();
   const note = useNote(slug);
+  const preamble = note?.preamble
+    ? `${typletPreamble}\n${note.preamble}`
+    : typletPreamble;
 
   useEffect(() => {
     if (navigationType === "PUSH") {
@@ -188,7 +191,7 @@ const NotePage = () => {
             <div className="note-prose">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm, remarkMath]}
-                rehypePlugins={[[rehypeTyplet, { preamble: typletPreamble }]]}
+                rehypePlugins={[[rehypeTyplet, { preamble }]]}
                 components={markdownComponents}
               >
                 {note.content}
