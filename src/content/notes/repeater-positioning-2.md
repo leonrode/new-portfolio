@@ -220,7 +220,7 @@ $$
 0 ≤ M(vec(r)^*) - M(vec(r)_"MEC") ≤ (ln N) / gamma
 $$
 
-Recall that the optimal repeater position converges to the MEC center as $\gamma \to \infty$. For finite $\gamma$, however, the optimal repeater position may deviate from the MEC center, increasing the maximum elementary link length in exchange for reducing overall EP generation latency. The increase in the maximum link length relative to the MEC radius is bounded above by $(\ln N)/\gamma$. Thus, as attenuation increases, the amount by which the maximum link length can be sacrificed in pursuit of lower overall latency decreases.
+Recall that the optimal repeater position converges to the MEC center as $gamma -> infinity$. For finite $gamma$, however, the optimal repeater position may deviate from the MEC center, increasing the maximum elementary link length in exchange for reducing overall EP generation latency. The increase in the maximum link length relative to the MEC radius is bounded above by $(ln N)/gamma$. Thus, as attenuation increases, the amount by which the maximum link length can be sacrificed in pursuit of lower overall latency decreases.
 
 A few examples with $N in {4, 10, 30}$:
 
