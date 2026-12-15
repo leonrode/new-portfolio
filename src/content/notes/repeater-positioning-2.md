@@ -12,8 +12,6 @@ tags: ["quantum networking", "quantum repeaters", "entanglement distribution", "
 In a [previous blog post](https://leonro.de/notes/repeater-positioning), we explored how to position a quantum repeater between two memories such that the expected entangled pair (EP) generation time is minimized.
 In this post, we'll extend this to three or more memories. We find out how the optimal position of a single repeater depends on the attenuation coefficient and analytically characterize its position in both the low- and high-attenuation regimes. We also show that the result generalizes to larger $N$. 
 
-We also upper bound 
-
 ---
 
 Consider three quantum memories $u$, $v$, and $w$ whose positions are confined to a 2D Cartesian plane. We previously found an expression for the expected value of the time to generate an EP between two memories $u$ and $v$, $T_(u v)$ as
@@ -169,7 +167,7 @@ giving
 
 $$
 1/3 e^(gamma epsilon_(vec(delta)^*)) &≤ 1 \
-0 ≤ epsilon_(vec(delta)^*) ≤ (ln 3) / gamma
+0 ≤ epsilon_(vec(delta)^*) &≤ (ln 3) / gamma
 $$
 
 Then by the squeeze theorem,
