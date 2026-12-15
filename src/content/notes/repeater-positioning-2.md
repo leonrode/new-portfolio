@@ -20,7 +20,7 @@ $$
 bb(E)[T_(u v)] = e^(gamma||u - v||).
 $$
 
-We found that placing a repeater some relative distance $d$ away from $i$ changed the expected generation time to
+We found that placing a repeater some relative distance $d$ away from $u$ changed the expected generation time to
 
 $$
 bb(E)[T_(u v)] = e^(gamma d norm(u-v)) + e^(gamma(1-d) norm(u-v)) + 1/(e^(-gamma norm(u-v)) - e^(-gamma d norm(u - v)) - e^(-gamma(1-d) norm(u-v))),

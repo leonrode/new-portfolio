@@ -4,6 +4,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeTyplet from "rehype-typlet";
+import rehypeFixTypletArrows from "@/lib/rehypeFixTypletArrows";
 import "typlet/fonts/typlet.css";
 import { ArrowLeft, Github, Linkedin } from "lucide-react";
 
@@ -191,7 +192,7 @@ const NotePage = () => {
             <div className="note-prose">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm, remarkMath]}
-                rehypePlugins={[[rehypeTyplet, { preamble }]]}
+                rehypePlugins={[[rehypeTyplet, { preamble }], rehypeFixTypletArrows]}
                 components={markdownComponents}
               >
                 {note.content}
