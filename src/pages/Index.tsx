@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUp, ArrowRight, Github, Linkedin, FolderGit2, ExternalLink, Code2, X } from "lucide-react";
+import { ArrowUp, ArrowRight, Github, Linkedin, FolderGit2, ExternalLink, Code2, X, PencilLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -386,6 +386,12 @@ const Index = () => {
               <a className="flex items-center" href="#research" >
                 <FolderGit2 className="mr-2 h-4 w-4" />
                 research
+              </a>
+            </Button>
+            <Button variant="outline" size="sm">
+              <a className="flex items-center" href="#notes">
+                <PencilLine className="mr-2 h-4 w-4" />
+                notes
               </a>
             </Button>
             {/* <Button variant="outline" size="sm">
