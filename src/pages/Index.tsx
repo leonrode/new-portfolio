@@ -196,64 +196,64 @@ const Index = () => {
         { label: "view paper", url: "https://github.com/leonrode/quantum-double-slit-experiment/blob/main/Leon%20Rode%20-%20Double%20Slit%20Experiment%20Using%20a%20Quantum%20Computer.pdf", icon: "ExternalLink" }
       ]
     },
-    {
-      id: 3,
-      title: "LAVCA AI for patria investments",
-      summary: "AI chatbot for investment research",
-      image: "/projects/patria.png",
-      technologies: ["vite", "tailwind", "recharts", "full stack"],
-      description: "developed an LLM-based platform for Patria Investments for the analysis of the LAVCA dataset",
-      buttons: [
-        { label: "view demo", url: "https://patria-project.vercel.app/", icon: "ExternalLink" }
-      ]
-    },
-    {
-      id: 4,
-      title: "westchester covid-19 tracker",
-      summary: "local covid-19 case tracker + statistics",
-      image: "/projects/westchester.png",
-      technologies: ["nextjs", "tailwind", "aws lambda", "mongodb", "full stack"],
-      description: "built website as community service project to visualize covid-19 trends in westchester county, new york. the site collected data regularly between november 2020 and december 2022, storing them in mongodb. the site was hosted on vercel and used aws lambda to fetch data from the new york state.",
-      buttons: [
-        { label: "view website", url: "https://westchestercovidtracker-com.vercel.app/", icon: "ExternalLink" },
-        { label: "view source", url: "https://github.com/leonrode/westchestercovidtracker.com", icon: "Code2" }
-      ]
-    },
-    {
-      id: 5,
-      title: "disturb the noize",
-      summary: "global social platform for musicians",
-      image: "/projects/dtn.png",
-      technologies: ["nextjs", "tailwind", "mongodb"],
-      description: "developed and managed global social platform to connect up-and-coming musicians and producers.",
-      buttons: [
-        { label: "view website", url: "https://disturbthenoize.com/", icon: "ExternalLink" },
-      ]
-    },
-    {
-      id: 6,
-      title: "electric field visualizer",
-      summary: "mini project to compute and draw electric field lines",
-      image: "/projects/efield.png",
-      technologies: ["p5js", "javascript", "physics", ],
-      description: "built a mini project to compute and draw electric field lines based on a number of charges in a plane",
-      buttons: [
-        { label: "view demo", url: "https://leonrode.github.io/electric-field-visualizer/", icon: "ExternalLink" },
-        { label: "view source", url: "https://github.com/leonrode/electric-field-visualizer", icon: "Code2" }
-      ]
-    },
-    {
-      id: 7,
-      title: "better joystick",
-      summary: "joystick interface arduino library",
-      image: "/projects/joystick.png",
-      technologies: ["c++", "arduino"],
-      description: "built a small Arduino library to interface dual-axis joysticks for Arduino boards",
-      buttons: [
-        { label: "view library", url: "https://docs.arduino.cc/libraries/better-joystick/", icon: "ExternalLink" },
-        { label: "view source", url: "https://github.com/leonrode/better-joystick", icon: "Code2" }
-      ]
-    }
+    // {
+    //   id: 3,
+    //   title: "LAVCA AI for patria investments",
+    //   summary: "AI chatbot for investment research",
+    //   image: "/projects/patria.png",
+    //   technologies: ["vite", "tailwind", "recharts", "full stack"],
+    //   description: "developed an LLM-based platform for Patria Investments for the analysis of the LAVCA dataset",
+    //   buttons: [
+    //     { label: "view demo", url: "https://patria-project.vercel.app/", icon: "ExternalLink" }
+    //   ]
+    // },
+    // {
+    //   id: 4,
+    //   title: "westchester covid-19 tracker",
+    //   summary: "local covid-19 case tracker + statistics",
+    //   image: "/projects/westchester.png",
+    //   technologies: ["nextjs", "tailwind", "aws lambda", "mongodb", "full stack"],
+    //   description: "built website as community service project to visualize covid-19 trends in westchester county, new york. the site collected data regularly between november 2020 and december 2022, storing them in mongodb. the site was hosted on vercel and used aws lambda to fetch data from the new york state.",
+    //   buttons: [
+    //     { label: "view website", url: "https://westchestercovidtracker-com.vercel.app/", icon: "ExternalLink" },
+    //     { label: "view source", url: "https://github.com/leonrode/westchestercovidtracker.com", icon: "Code2" }
+    //   ]
+    // },
+    // {
+    //   id: 5,
+    //   title: "disturb the noize",
+    //   summary: "global social platform for musicians",
+    //   image: "/projects/dtn.png",
+    //   technologies: ["nextjs", "tailwind", "mongodb"],
+    //   description: "developed and managed global social platform to connect up-and-coming musicians and producers.",
+    //   buttons: [
+    //     { label: "view website", url: "https://disturbthenoize.com/", icon: "ExternalLink" },
+    //   ]
+    // },
+    // {
+    //   id: 6,
+    //   title: "electric field visualizer",
+    //   summary: "mini project to compute and draw electric field lines",
+    //   image: "/projects/efield.png",
+    //   technologies: ["p5js", "javascript", "physics", ],
+    //   description: "built a mini project to compute and draw electric field lines based on a number of charges in a plane",
+    //   buttons: [
+    //     { label: "view demo", url: "https://leonrode.github.io/electric-field-visualizer/", icon: "ExternalLink" },
+    //     { label: "view source", url: "https://github.com/leonrode/electric-field-visualizer", icon: "Code2" }
+    //   ]
+    // },
+    // {
+    //   id: 7,
+    //   title: "better joystick",
+    //   summary: "joystick interface arduino library",
+    //   image: "/projects/joystick.png",
+    //   technologies: ["c++", "arduino"],
+    //   description: "built a small Arduino library to interface dual-axis joysticks for Arduino boards",
+    //   buttons: [
+    //     { label: "view library", url: "https://docs.arduino.cc/libraries/better-joystick/", icon: "ExternalLink" },
+    //     { label: "view source", url: "https://github.com/leonrode/better-joystick", icon: "Code2" }
+    //   ]
+    // }
   ];
 
   const currentlyReading = [
@@ -697,11 +697,11 @@ const Index = () => {
           </div>
         </section>
 
-        <Separator className="my-16" />
+        <Separator className="my-16 hidden" />
 
         {/* Reading List Section */}
         <section 
-          className={`py-8 fade-in-section ${visibleSections.has('reading') ? 'visible' : ''}`}
+          className={`hidden py-8 fade-in-section ${visibleSections.has('reading') ? 'visible' : ''}`}
           data-section-id="reading"
         >
           <h3 className="text-2xl font-medium text-[--foreground] mb-4">📚 bookshelf</h3>
@@ -813,7 +813,7 @@ const Index = () => {
             <Separator className="my-8" />
             <div className="mb-8 flex justify-center">
                 <p className="text-sm text-[--muted-foreground]">
-                  © 2025 leon rode
+                  © 2026 leon rode
                 </p>
               </div>
           </div>
